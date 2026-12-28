@@ -20,8 +20,16 @@ export default function Textfalt({ namn, etikett, varde, onChange, fel, inputMod
   return <>
     <label>
       {etikett}
-      <input name={namn} type="text" value={varde} onChange={onChange} inputMode={inputMode} aria-invalid={fel ? true : undefined} aria-describedby={fel ? felId : undefined}></input>
-      {fel && <p id={felId} className="formular__fel">{fel}</p>}
+      <input
+      name={namn}
+      type="text"
+      value={varde}
+      onChange={onChange}
+      inputMode={inputMode}
+      aria-invalid={fel ? true : undefined}
+      aria-describedby={fel ? `fel-${namn}` : undefined}
+    ></input>
     </label>
+    {fel && <p id={felId} className="formular__fel">{fel}</p>}
   </>
 }
