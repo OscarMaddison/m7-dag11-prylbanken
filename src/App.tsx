@@ -16,7 +16,6 @@ import HittasInte from "./pages/HittasInte.tsx";
 import { LanProvider } from "./context/LanContext.tsx";
 import { useLocalStorage } from "./hooks/useLocalStorage.ts";
 import { usePrylar } from "./hooks/usePrylar.ts";
-import { toggleFavorit } from "./utils/favoriter.ts";
 import { nastaId, tillPryl } from "./utils/validera.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
 import type { Filter as FilterTyp, Pryl, PrylFormular } from "./types.ts";
