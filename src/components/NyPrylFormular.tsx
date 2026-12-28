@@ -6,6 +6,8 @@ import type { Kategori, PrylFormular } from "../types.ts";
 import { kategorier } from "../data/kategorier.ts";
 import { arGiltigt, tomtFormular, validera } from "../utils/validera.ts";
 import Button from "./Button.tsx";
+import Textfalt from "./Textfalt.tsx";
+import Rullista from "./Rullista.tsx";
 
 type NyPrylFormularProps = {
   onSkapa: (formular: PrylFormular) => void;
@@ -50,80 +52,40 @@ export default function NyPrylFormular({ onSkapa }: NyPrylFormularProps) {
       )}
       {skapad !== null && <p role="status">Tack! {skapad} är utlagd.</p>}
 
-      <label>
-        Namn på prylen
-        <input
-          name="namn"
-          type="text"
-          value={formular.namn}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.namn ? true : undefined}
-          aria-describedby={synligaFel.namn ? "fel-namn" : undefined}
-        />
-      </label>
-      {synligaFel.namn && (
-        <p id="fel-namn" className="formular__fel">
-          {synligaFel.namn}
-        </p>
-      )}
+      <Textfalt
+        namn="namn"
+        etikett="Namn på prylen"
+        varde={formular.namn}
+        onChange={hanteraAndring}
+        fel={synligaFel.namn}
+      />
 
-      <label>
-        Kategori
-        <select
-          name="kategori"
-          value={formular.kategori}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.kategori ? true : undefined}
-          aria-describedby={synligaFel.kategori ? "fel-kategori" : undefined}
-        >
-          <option value="">Välj kategori…</option>
-          {kategorier.map((k: Kategori) => (
-            <option key={k} value={k}>
-              {k}
-            </option>
-          ))}
-        </select>
-      </label>
-      {synligaFel.kategori && (
-        <p id="fel-kategori" className="formular__fel">
-          {synligaFel.kategori}
-        </p>
-      )}
+      <Rullista
+        namn="kategori"
+        etikett="Kategori"
+        varde={formular.kategori}
+        onChange={hanteraAndring}
+        alternativ={kategorier}
+        tomtVal="Välj kategori…"
+        fel={synligaFel.kategori}
+      />
 
-      <label>
-        Pris per dag (kr)
-        <input
-          name="pris"
-          type="text"
-          inputMode="numeric"
-          value={formular.pris}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.pris ? true : undefined}
-          aria-describedby={synligaFel.pris ? "fel-pris" : undefined}
-        />
-      </label>
-      {synligaFel.pris && (
-        <p id="fel-pris" className="formular__fel">
-          {synligaFel.pris}
-        </p>
-      )}
+      <Textfalt
+        namn="pris"
+        etikett="Pris per dag (kr)"
+        inputMode="numeric"
+        varde={formular.pris}
+        onChange={hanteraAndring}
+        fel={synligaFel.pris}
+      />
 
-      <label>
-        Ditt namn
-        <input
-          name="agare"
-          type="text"
-          value={formular.agare}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.agare ? true : undefined}
-          aria-describedby={synligaFel.agare ? "fel-agare" : undefined}
-        />
-      </label>
-      {synligaFel.agare && (
-        <p id="fel-agare" className="formular__fel">
-          {synligaFel.agare}
-        </p>
-      )}
+      <Textfalt
+        namn="agare"
+        etikett="Ditt namn"
+        varde={formular.agare}
+        onChange={hanteraAndring}
+        fel={synligaFel.agare}
+      />
 
       <Button type="submit">Lägg ut prylen</Button>
     </form>

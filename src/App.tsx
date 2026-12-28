@@ -20,9 +20,10 @@ import { toggleFavorit } from "./utils/favoriter.ts";
 import { nastaId, tillPryl } from "./utils/validera.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
 import type { Filter as FilterTyp, Pryl, PrylFormular } from "./types.ts";
+import { useFavoriter } from "./hooks/useFavoriter.ts";
 
 export default function App() {
-  const [favoriter, setFavoriter] = useLocalStorage<number[]>("favoriter", []);
+  const { favoriter, toggla } = useFavoriter();
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);
   // Dag 9 · Prylar som användaren lagt ut sparas i webbläsaren (localStorage) och läggs ihop med de hämtade.
   const [egna, setEgna] = useLocalStorage<Pryl[]>("egnaPrylar", []);
@@ -48,7 +49,7 @@ export default function App() {
         {synliga.length === 0 ? (
           <p>Inga prylar matchar dina filter.</p>
         ) : (
-          <Prylar prylar={synliga} favoriter={favoriter} onToggleFavorit={(id) => setFavoriter(toggleFavorit(favoriter, id))} />
+          <Prylar prylar={synliga} favoriter={favoriter} onToggleFavorit={(id) => toggla(id)} />
         )}
       </>
     );
