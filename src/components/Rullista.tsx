@@ -15,8 +15,8 @@ type RullistaProps = {
 export default function Rullista({ namn, etikett, varde, onChange, alternativ, tomtVal, fel }: RullistaProps) {
   const felId = `fel-${namn}`
   return <>
-    {etikett};
     <label>
+      {etikett}
       <select
         name={namn}
         value={varde}
@@ -30,7 +30,7 @@ export default function Rullista({ namn, etikett, varde, onChange, alternativ, t
               {alt}
             </option>
           ))}
-      </select>;
+      </select>
     </label>
     {fel && <p id={felId} className="formular__fel">{fel}</p>}
   </>
