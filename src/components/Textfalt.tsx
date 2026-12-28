@@ -27,7 +27,7 @@ export default function Textfalt({ namn, etikett, varde, onChange, fel, inputMod
       onChange={onChange}
       inputMode={inputMode}
       aria-invalid={fel ? true : undefined}
-      aria-describedby={fel ? `fel-${namn}` : undefined}
+      aria-describedby={fel ? felId : undefined}
     ></input>
     </label>
     {fel && <p id={felId} className="formular__fel">{fel}</p>}
