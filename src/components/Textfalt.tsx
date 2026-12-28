@@ -15,6 +15,13 @@ type TextfaltProps = {
   inputMode?: "numeric" | "text";
 };
 
-export default function Textfalt({ namn, etikett }: TextfaltProps) {
-  return <label>{etikett}</label>;
+export default function Textfalt({ namn, etikett, varde, onChange, fel, inputMode }: TextfaltProps) {
+  const felId = `fel-${namn}`
+  return <>
+    <label>
+      {etikett}
+      <input name={namn} type="text" value={varde} onChange={onChange} inputMode={inputMode} aria-invalid={fel ? true : undefined} aria-describedby={fel ? felId : undefined}></input>
+      {fel && <p id={felId} className="formular__fel">{fel}</p>}
+    </label>
+  </>
 }
